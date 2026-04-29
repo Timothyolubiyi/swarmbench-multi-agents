@@ -1,0 +1,50 @@
+coordination_pattern: fan-out-synthesize
+
+sub_tasks:
+  - id: plan_project_A
+    description: >
+      Create a valid execution plan for Project A by ordering tasks based on
+      dependencies, assigning start and end times, and ensuring internal
+      consistency of the project schedule.
+    depends_on: []
+    parallel_group: planning
+
+  - id: plan_project_B
+    description: >
+      Create a valid execution plan for Project B by resolving task dependencies,
+      assigning execution times, and ensuring no internal violations within the project.
+    depends_on: []
+    parallel_group: planning
+
+  - id: plan_project_C
+    description: >
+      Create a valid execution plan for Project C by sequencing tasks correctly
+      according to dependencies and assigning appropriate time windows.
+    depends_on: []
+    parallel_group: planning
+
+  - id: detect_resource_conflicts
+    description: >
+      Analyze all project-level schedules and identify any overlapping usage of
+      shared resources across different projects.
+    depends_on:
+      - plan_project_A
+      - plan_project_B
+      - plan_project_C
+    parallel_group: analysis
+
+  - id: resolve_resource_conflicts
+    description: >
+      Adjust task schedules to eliminate all detected resource conflicts while
+      preserving task dependencies and minimizing delays.
+    depends_on:
+      - detect_resource_conflicts
+    parallel_group: resolution
+
+  - id: synthesize_final_schedule
+    description: >
+      Merge all resolved project schedules into a single global execution plan,
+      ensuring consistency, no resource conflicts, and correct dependency ordering.
+    depends_on:
+      - resolve_resource_conflicts
+    parallel_group: synthesize

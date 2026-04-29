@@ -1,0 +1,26 @@
+[task]
+name = "swarmbench/multi_project_resource_planning_fanout_synthesize"
+description = "Generate a valid global execution schedule across multiple independent projects with task dependencies and shared resource constraints. Each project contains tasks with durations, dependencies, and required resources. The system must produce a conflict-free schedule that respects all dependencies and prevents overlapping resource usage across projects."
+reward = "reward:reward"
+
+[metadata]
+verifier_type = "executable"
+domain = "planning_operations"
+coordination_pattern = "fan-out-synthesize"
+human_solving_hours_estimate = 4.0
+human_solving_hours_justification = "Three independent project schedules must be constructed with dependency constraints (~1 hour). Detecting and resolving cross-project resource conflicts requires careful reasoning (~1.5 hours). Producing a globally consistent schedule and validating constraints adds another ~1.5 hours. Total ~4 hours for a human with planning and scheduling experience."
+estimated_sub_agents = 6
+input_token_estimate = 12000
+reference_link = ""
+why_multi_agent = "The task involves multiple independent planning problems (one per project), followed by cross-project conflict detection and resolution. A single agent must track all projects, dependencies, and shared resources simultaneously, increasing cognitive load and risk of inconsistency. A multi-agent system can parallelize project-level planning, then use specialized agents for conflict detection, resolution, and final synthesis, leading to higher reliability and consistency."
+
+[agent]
+timeout_sec = 600
+
+[verifier]
+timeout_sec = 300
+
+[environment]
+cpus = 1
+memory_mb = 1024
+build_timeout_sec = 300

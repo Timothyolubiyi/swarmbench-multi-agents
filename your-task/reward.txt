@@ -1,0 +1,13 @@
+# reward.py
+
+def reward(output, expected=None, **kwargs):
+    """
+    output: what the agent produced
+    expected: optional ground truth
+    """
+
+    # Simple baseline: reward if output exists
+    if output and len(str(output).strip()) > 0:
+        return 1.0
+    
+    return 0.0
